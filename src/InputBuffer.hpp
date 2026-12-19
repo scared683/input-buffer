@@ -11,6 +11,7 @@ struct Config {
     bool clicks = true;
     bool releases = true;
     bool safeMode = true;
+    bool showCounter = true;
 
     void refresh();
 };
@@ -21,6 +22,14 @@ struct Op {
     Kind kind;
     float dt = 0.f;
     bool flag = false;
+};
+
+// What the mod has done since you opened the level, for the on-screen counter.
+struct Stats {
+    int count = 0;
+    int last = 0; // frames
+    int most = 0;
+    bool lastWasClick = true;
 };
 
 // Holds back clicks and releases that came too early, until the first frame on which
@@ -55,6 +64,8 @@ public:
 
     bool testing() const { return m_testing; }
     bool isGhost(PlayerObject* player) const { return player && player == m_ghost; }
+    bool ready() const { return m_ghost != nullptr; }
+    Stats const& stats() const { return m_stats; }
     bool helpedThisAttempt() const { return m_helped; }
 
     // Only while testing on the ghost.
@@ -68,7 +79,7 @@ private:
         int arrived;       // step it was pressed on
         int notBefore;     // a release keeps the length of a click that was held back
         int due = 0;       // step it is planned for
-        int deadline = -1; // last step it may be held until
+        int started = -1;  // step the game would have acted on it
     };
     struct Track {
         std::vector<Op> lastStep, thisStep;
@@ -120,6 +131,7 @@ private:
     int m_depth = 0;
     bool m_delivering = false;
     bool m_helped = false;
+    Stats m_stats;
 
     PlayerObject* m_ghost = nullptr;
     Track const* m_testTrack = nullptr;

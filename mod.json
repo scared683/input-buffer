@@ -7,7 +7,7 @@
 	},
 	"id": "local.input-buffer",
 	"name": "Input Buffer",
-	"version": "v2.0.1",
+	"version": "v2.1.0",
 	"developer": "You",
 	"description": "Holds early clicks and releases until the first frame that gets you through.",
 	"tags": ["cheat", "gameplay"],
@@ -36,6 +36,12 @@
 			"type": "bool",
 			"name": "Buffer Releases",
 			"description": "Hold back releases that are too early.",
+			"default": true
+		},
+		"show-counter": {
+			"type": "bool",
+			"name": "Show Counter",
+			"description": "Shows in the top left how many inputs were held back since you opened the level, and by how many frames.",
 			"default": true
 		},
 		"safe-mode": {

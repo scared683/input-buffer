@@ -15,6 +15,7 @@ the input is held back and goes in on the first frame that gets you through.
 | Buffer Frames | 30 | How many frames too early you can be (1-120, 240 = 1 second) |
 | Buffer Clicks | on | Hold back early clicks |
 | Buffer Releases | on | Hold back early releases |
+| Show Counter | on | Shows how many inputs were held back, and by how many frames |
 | Safe Mode | on | Attempts where an input was held back don't count |
 
 ## How it works

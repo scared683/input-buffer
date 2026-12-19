@@ -29,6 +29,7 @@ void Config::refresh() {
     clicks = mod->getSettingValue<bool>("buffer-clicks");
     releases = mod->getSettingValue<bool>("buffer-releases");
     safeMode = mod->getSettingValue<bool>("safe-mode");
+    showCounter = mod->getSettingValue<bool>("show-counter");
 }
 
 InputBuffer& InputBuffer::get() {
@@ -132,10 +133,10 @@ void InputBuffer::run(GJBaseGameLayer* layer, int slot) {
     while (!queue.empty()) {
         auto& event = queue.front();
         if (m_now < event.notBefore || m_now < event.due) return;
-        if (event.deadline < 0) event.deadline = m_now + config.bufferFrames;
+        if (event.started < 0) event.started = m_now;
 
         bool wanted = config.enabled && (event.down ? config.clicks : config.releases);
-        int left = event.deadline - m_now;
+        int left = event.started + config.bufferFrames - m_now;
         int wait = wanted && left > 0 ? this->decide(PlayLayer::get(), slot, event.down, left) : 0;
         if (wait > 0) {
             event.due = m_now + wait;
@@ -150,6 +151,12 @@ void InputBuffer::deliver(GJBaseGameLayer* layer, int slot) {
     auto& queue = m_queue[slot];
     auto event = queue.front();
     queue.pop_front();
+    if (event.started >= 0 && m_now > event.started) {
+        m_stats.count++;
+        m_stats.last = m_now - event.started;
+        m_stats.most = std::max(m_stats.most, m_stats.last);
+        m_stats.lastWasClick = event.down;
+    }
     if (event.down) {
         // Keep the click as long as you held it.
         if (!queue.empty()) queue.front().notBefore = m_now + queue.front().arrived - event.arrived;
@@ -370,6 +377,7 @@ void InputBuffer::createGhost(PlayLayer* layer) {
 
 void InputBuffer::leaveLevel() {
     this->resetAttempt();
+    m_stats = {};
     m_ghost = nullptr; // the level owns it
 }
 
