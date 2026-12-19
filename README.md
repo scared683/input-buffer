@@ -1,32 +1,27 @@
 # Input Buffer
 
-A Geometry Dash mod (Geode 6.1.0+, GD 2.2091). If you miss a click or release,
-the mod puts it in for you so you stay alive.
+A Geometry Dash mod (Geode 6.1.0+, GD 2.2091). If you click or release too early,
+the input is held back and goes in on the first frame that gets you through.
 
-## How it works
-
-When your icon is about to die, the mod goes back up to **Buffer Frames** frames,
-finds the latest frame where one click or release would have saved you, and plays
-on from there as if you had done it. If nothing works, you die as normal.
-
-- One frame is one physics step: 240 frames = 1 second.
-- If you click late, after the mod already clicked for you, that click is not
-  counted twice (up to 60 frames late).
-- It never goes back past a portal, pad or used orb.
+- Your icon is never moved. It looks like you pressed on that frame yourself.
+- Late inputs are not fixed. You die as normal.
+- Inputs that already work are left alone.
 
 ## Settings
 
 | Setting | Default | What it does |
 |---|---|---|
 | Enabled | on | Turns the mod on or off |
-| Buffer Frames | 30 | How far back it may go (1-120) |
-| Force Clicks | on | Put in missed clicks |
-| Force Releases | on | Put in missed releases |
-| Safe Mode | on | Attempts where you were saved don't count |
+| Buffer Frames | 30 | How many frames too early you can be (1-120, 240 = 1 second) |
+| Buffer Clicks | on | Hold back early clicks |
+| Buffer Releases | on | Hold back early releases |
+| Safe Mode | on | Attempts where an input was held back don't count |
 
-Buffer Frames counts back from the death, not from the end of the click window.
-Hitting a single spike takes about 10 frames after the last good click, so very
-low values do little.
+## How it works
+
+When you press or let go, the mod tries it out on a hidden copy of your icon. If that
+copy dies, it tries the next frame, and so on, up to Buffer Frames. Portals and pads
+end the prediction, and moving objects are assumed to stay where they are.
 
 ## Building with GitHub (nothing to install)
 

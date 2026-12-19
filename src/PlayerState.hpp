@@ -2,9 +2,18 @@
 
 #include <Geode/Geode.hpp>
 
-// Everything that decides how the player moves, so a step can be replayed.
+#include <array>
+#include <vector>
+
+// Everything that decides how a player moves, for copying it onto the hidden test player.
 // Looks (sprites, particles, trails) are left out on purpose.
 #define IB_PLAYER_FIELDS(X) \
+    /* game mode */ \
+    X(m_isShip) X(m_isBird) X(m_isBall) X(m_isDart) X(m_isRobot) X(m_isSpider) X(m_isSwing) \
+    X(m_vehicleSize) X(m_isSideways) X(m_isPlatformer) X(m_isSecondPlayer) \
+    X(m_enable22Changes) X(m_enableImpulseFix) X(m_fixGravityBug) X(m_reverseSync) \
+    X(m_disablePlayerSqueeze) X(m_maybeCanRunIntoBlocks) X(m_hasEverJumped) X(m_hasEverHitRing) \
+    X(m_lastActivatedPortal) X(m_lastPortalPos) X(m_jumpRelatedAC2) X(m_playerSpeedAC) \
     /* position */ \
     X(m_position) X(m_positionX) X(m_positionY) X(m_lastPosition) X(m_lastPlayerPos) \
     X(m_lastGroundedPos) X(m_totalTime) X(m_lastMovedTime) X(m_diagonalYStep) X(m_fallStartY) \
@@ -55,7 +64,7 @@
     X(m_rotationSpeed) X(m_rotateSpeed) X(m_isRotating) X(m_isBallRotating) X(m_ballSpinning) \
     X(m_ballRollSpeed) X(m_lastRotation)
 
-class PlayerSnapshot {
+class PlayerState {
 public:
     void save(PlayerObject* player);
     void load(PlayerObject* player) const;

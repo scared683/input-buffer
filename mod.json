@@ -7,9 +7,9 @@
 	},
 	"id": "local.input-buffer",
 	"name": "Input Buffer",
-	"version": "v1.0.0",
+	"version": "v2.0.0",
 	"developer": "You",
-	"description": "Missed a click or release by a few frames? It gets put in for you.",
+	"description": "Holds early clicks and releases until the first frame that gets you through.",
 	"tags": ["cheat", "gameplay"],
 	"settings": {
 		"enabled": {
@@ -21,27 +21,27 @@
 		"buffer-frames": {
 			"type": "int",
 			"name": "Buffer Frames",
-			"description": "How many frames before a death the mod may go back to put in the click or release you missed. One frame is one physics step: <cy>240 frames = 1 second</c>. <cg>Higher</c> saves you from bigger misses, but the icon jumps further when it happens.",
+			"description": "How many frames too early you can be. An early input is held back until the first frame on which it works. <cr>Late inputs are never fixed.</c> One frame is one physics step: <cy>240 frames = 1 second</c>.",
 			"default": 30,
 			"min": 1,
 			"max": 120
 		},
-		"force-clicks": {
+		"buffer-clicks": {
 			"type": "bool",
-			"name": "Force Clicks",
-			"description": "Put in clicks you missed.",
+			"name": "Buffer Clicks",
+			"description": "Hold back clicks that are too early.",
 			"default": true
 		},
-		"force-releases": {
+		"buffer-releases": {
 			"type": "bool",
-			"name": "Force Releases",
-			"description": "Put in releases you missed.",
+			"name": "Buffer Releases",
+			"description": "Hold back releases that are too early.",
 			"default": true
 		},
 		"safe-mode": {
 			"type": "bool",
 			"name": "Safe Mode",
-			"description": "Once the mod has saved you in an attempt, that attempt does not count towards your progress, stars or completions.",
+			"description": "Once the mod has held back an input in an attempt, that attempt does not count towards your progress, stars or completions.",
 			"default": true
 		}
 	}

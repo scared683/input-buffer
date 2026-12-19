@@ -1,8 +1,8 @@
-#include "PlayerSnapshot.hpp"
+#include "PlayerState.hpp"
 
 using namespace geode::prelude;
 
-void PlayerSnapshot::save(PlayerObject* player) {
+void PlayerState::save(PlayerObject* player) {
 #define X(field) this->field = player->field;
     IB_PLAYER_FIELDS(X)
 #undef X
@@ -19,7 +19,7 @@ void PlayerSnapshot::save(PlayerObject* player) {
     }
 }
 
-void PlayerSnapshot::load(PlayerObject* player) const {
+void PlayerState::load(PlayerObject* player) const {
     // The setters also touch some of the fields below, so they go first.
     player->setPosition(m_nodePosition);
     player->setRotation(m_rotation);
