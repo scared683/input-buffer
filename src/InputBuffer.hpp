@@ -110,8 +110,8 @@ private:
     Mark mark();
     void rewind(Mark const& mark);
     void hideGhost();
-    void startTest(PlayerObject* player);
-    void endTest();
+    void startTest(PlayLayer* layer, PlayerObject* player);
+    void endTest(PlayLayer* layer);
     void undoRings(size_t mark);
 
     Track m_tracks[2];
@@ -124,6 +124,7 @@ private:
     PlayerObject* m_ghost = nullptr;
     Track const* m_testTrack = nullptr;
     bool m_testing = false;
+    bool m_ignoredDamage = false;
     bool m_firstStep = false;
     bool m_died = false;
     bool m_unknown = false;

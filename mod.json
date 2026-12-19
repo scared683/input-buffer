@@ -7,7 +7,7 @@
 	},
 	"id": "local.input-buffer",
 	"name": "Input Buffer",
-	"version": "v2.0.0",
+	"version": "v2.0.1",
 	"developer": "You",
 	"description": "Holds early clicks and releases until the first frame that gets you through.",
 	"tags": ["cheat", "gameplay"],

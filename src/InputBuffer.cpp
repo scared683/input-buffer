@@ -1,6 +1,7 @@
 #include "InputBuffer.hpp"
 
 #include <algorithm>
+#include <utility>
 
 using namespace geode::prelude;
 
@@ -186,9 +187,9 @@ int InputBuffer::decide(PlayLayer* layer, int slot, bool down, int most) {
         if (player->m_isLocked || player->m_controlsDisabled) return 0;
         if (isHeld(player) == down) continue;
 
-        this->startTest(player);
+        this->startTest(layer, player);
         auto good = this->goodFrames(layer, player, down, most);
-        this->endTest();
+        this->endTest(layer);
         if (first) common = std::move(good);
         else std::erase_if(common, [&](int frame) { return !std::ranges::contains(good, frame); });
         first = false;
@@ -387,7 +388,7 @@ void InputBuffer::hideGhost() {
     }
 }
 
-void InputBuffer::startTest(PlayerObject* player) {
+void InputBuffer::startTest(PlayLayer* layer, PlayerObject* player) {
     PlayerState state;
     state.save(player);
     m_testing = true;
@@ -395,13 +396,17 @@ void InputBuffer::startTest(PlayerObject* player) {
     m_firstStep = true;
     m_died = m_unknown = m_clickUsed = false;
     m_ghost->m_isDead = false;
+    m_ghost->m_ignoreDamage = false;
+    // With noclip on, the ghost still has to die, or every input would look fine.
+    m_ignoredDamage = std::exchange(layer->m_ignoreDamage, false);
     m_ghost->m_playEffects = false;
     m_ghost->m_canPlaceCheckpoint = false;
     state.load(m_ghost);
     m_ghost->updatePlayerScale();
 }
 
-void InputBuffer::endTest() {
+void InputBuffer::endTest(PlayLayer* layer) {
+    layer->m_ignoreDamage = m_ignoredDamage;
     this->undoRings(0);
     this->hideGhost();
     m_testing = false;
@@ -443,7 +448,7 @@ InputBuffer::Outcome InputBuffer::step(PlayLayer* layer) {
                 break;
             }
             case Op::Kind::Rotate: m_ghost->updateRotation(op.dt); break;
-            case Op::Kind::Collide: layer->checkCollisions(m_ghost, op.dt, op.flag); break;
+            case Op::Kind::Collide: layer->checkCollisions(m_ghost, op.dt, op.flag && !m_ignoredDamage); break;
             case Op::Kind::PostCollide: m_ghost->postCollision(op.dt, op.flag); break;
         }
         if (m_died) return Outcome::Dead;

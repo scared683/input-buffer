@@ -137,6 +137,14 @@ class $modify(IBStreak, HardStreak) {
 // ---- Level ----
 
 class $modify(IBPlayLayer, PlayLayer) {
+    static void onModify(auto& self) {
+        // Run before noclip mods, which would otherwise hide the ghost's deaths from us
+        // (and count them as yours).
+        if (!self.setHookPriority("PlayLayer::destroyPlayer", Priority::First)) {
+            log::warn("Could not move the death hook first, buffering may not work with noclip");
+        }
+    }
+
     void setupHasCompleted() {
         InputBuffer::get().leaveLevel();
         PlayLayer::setupHasCompleted();
