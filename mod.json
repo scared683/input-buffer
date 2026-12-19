@@ -1,0 +1,48 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091"
+	},
+	"id": "local.input-buffer",
+	"name": "Input Buffer",
+	"version": "v1.0.0",
+	"developer": "You",
+	"description": "Missed a click or release by a few frames? It gets put in for you.",
+	"tags": ["cheat", "gameplay"],
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Enabled",
+			"description": "Turns the input buffer on or off.",
+			"default": true
+		},
+		"buffer-frames": {
+			"type": "int",
+			"name": "Buffer Frames",
+			"description": "How many frames before a death the mod may go back to put in the click or release you missed. One frame is one physics step: <cy>240 frames = 1 second</c>. <cg>Higher</c> saves you from bigger misses, but the icon jumps further when it happens.",
+			"default": 30,
+			"min": 1,
+			"max": 120
+		},
+		"force-clicks": {
+			"type": "bool",
+			"name": "Force Clicks",
+			"description": "Put in clicks you missed.",
+			"default": true
+		},
+		"force-releases": {
+			"type": "bool",
+			"name": "Force Releases",
+			"description": "Put in releases you missed.",
+			"default": true
+		},
+		"safe-mode": {
+			"type": "bool",
+			"name": "Safe Mode",
+			"description": "Once the mod has saved you in an attempt, that attempt does not count towards your progress, stars or completions.",
+			"default": true
+		}
+	}
+}
